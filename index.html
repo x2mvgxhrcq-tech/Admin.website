@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+
+<style>
+body{font-family:Arial;padding:20px;}
+input,button{width:100%;padding:10px;margin:5px;}
+button{background:black;color:white;}
+table{width:100%;border-collapse:collapse;}
+td,th{border:1px solid #ccc;padding:5px;}
+.hidden{display:none;}
+</style>
+
+</head>
+<body>
+
+<input type="password" id="pass" placeholder="كلمة السر">
+<button onclick="login()">دخول</button>
+
+<div id="panel" class="hidden">
+
+<h3>تغيير الصورة</h3>
+<input id="img">
+<button onclick="saveImg()">حفظ</button>
+
+<h3>الطلبات</h3>
+<table id="table">
+<tr><th>الوقت</th><th>الاسم</th><th>الهاتف</th></tr>
+</table>
+
+</div>
+
+<script>
+
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbwfjWiDCUj5typGF1tUa6FMmfq3t4AMcgtPs6FeP__5Z3o7Y3uD2Z3bofO4VNDpz0G4/exec";
+
+function login(){
+  if(pass.value=="1234brahim"){
+    panel.classList.remove("hidden");
+    load();
+  }
+}
+
+function saveImg(){
+  fetch(WEB_APP_URL,{
+    method:"POST",
+    body:JSON.stringify({action:"updateImage",image:img.value})
+  }).then(()=>alert("تم"));
+}
+
+function load(){
+  fetch(WEB_APP_URL)
+  .then(res=>res.json())
+  .then(data=>{
+    data.forEach(o=>{
+      let r=table.insertRow();
+      r.insertCell(0).innerText=o.time;
+      r.insertCell(1).innerText=o.firstName;
+      r.insertCell(2).innerText=o.phone;
+    });
+  });
+}
+
+</script>
+
+</body>
+</html>
